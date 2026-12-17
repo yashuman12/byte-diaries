@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Byte Diaries</title>
+<meta name="description" content="Curiosity, Knowledge &amp; Cybersecurity.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#F7DDE2;--ivory:#FFFBF5;--lav:#E6DDF5;--rose:#B76E79;--beige:#EFE4D8;--ink:#2E2A30;--card:#ffffffd9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--blush:#4a2f3a;--ivory:#1d1820;--lav:#352e4a;--rose:#e096a3;--beige:#3a3038;--ink:#f3ecf4;--card:#2a2430d9;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 5%,var(--blush),transparent 45%),radial-gradient(circle at 92% 30%,var(--lav),transparent 42%);background-size:140% 140%;animation:bg 18s ease-in-out infinite alternate}
+@keyframes bg{to{background-position:30% 20%}}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0}a{color:inherit}.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--ivory) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #B76E7733}
+body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:4;background:var(--ivory)}
+header .w{display:flex;justify-content:space-between;align-items:center;min-height:62px;gap:8px;flex-wrap:wrap}
+.logo{font:700 20px Fraunces,serif;text-decoration:none}nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a,nav button{padding:6px 12px;border-radius:99px;text-decoration:none;font:500 14px 'DM Sans',sans-serif;transition:.25s;border:0;background:none;color:inherit;cursor:pointer}nav a:hover,nav a.on,nav button:hover{background:var(--blush);color:var(--rose)}
+.btn{position:relative;overflow:hidden;display:inline-flex;gap:6px;align-items:center;border:1px solid #B76E7755;background:var(--card);color:var(--ink);padding:10px 20px;border-radius:99px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;transition:.25s}
+.btn:hover{background:var(--blush);transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.95)}.btn.r{background:var(--rose);color:#fff;border-color:var(--rose)}.btn.r:hover{filter:brightness(.9)}
+.rp{position:absolute;border-radius:50%;background:#fff8;transform:scale(0);animation:rp .6s linear;pointer-events:none}@keyframes rp{to{transform:scale(4);opacity:0}}
+.card{background:var(--card);border:1px solid #B76E7733;border-radius:24px;box-shadow:0 10px 30px -14px #B76E7999}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.pc{display:block;text-decoration:none;overflow:hidden;transition:.35s}.pc:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 20px 40px -14px #B76E79bb}
+.cv{height:150px;background:linear-gradient(135deg,var(--blush),var(--lav));background-size:cover;background-position:center;transition:.5s}.pc:hover .cv{background-size:115%}
+.pc .b{padding:18px}.tag{display:inline-block;background:var(--lav);color:var(--ink);border-radius:99px;padding:3px 11px;font-size:12px;margin:0 4px 4px 0;text-decoration:none}
+.muted{opacity:.72;font-size:13px}
+input,select,textarea{width:100%;border:1px solid #B76E7755;border-radius:16px;padding:10px 14px;font:inherit;background:var(--card);color:var(--ink)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 0 20px}.hero h1{font-size:clamp(30px,5vw,52px)}
+#ty{color:var(--rose);border-right:3px solid var(--rose);padding-right:4px;animation:cur .8s steps(1) infinite}@keyframes cur{50%{border-color:transparent}}
+.lap{position:relative;max-width:420px;margin:auto;width:100%;animation:hv 6s ease-in-out infinite}@keyframes hv{50%{transform:translateY(-10px) rotate(-1deg)}}
+.scr{background:#2E2A30;border-radius:18px 18px 0 0;padding:12px}.in{background:#3a3440;border-radius:10px;padding:18px;aspect-ratio:16/10}.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.ln{height:7px;border-radius:7px;margin-top:12px;width:0;animation:ty 2.4s steps(14) infinite alternate}@keyframes ty{to{width:var(--w)}}
+.base{height:12px;border-radius:0 0 14px 14px;background:linear-gradient(#EFE4D8,#d9c9b8);margin:0 -6%}
+.fl{position:absolute;font-size:34px;animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+.pt{position:fixed;top:-30px;z-index:0;pointer-events:none;animation:fall linear infinite;opacity:.7}@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+.sp2{position:fixed;z-index:50;pointer-events:none;animation:spk .8s ease-out forwards}@keyframes spk{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+.pg{animation:pi .45s ease both}@keyframes pi{from{opacity:0;transform:translateY(10px)}}
+h2.s{font-size:30px;margin:56px 0 18px}.sk{background:linear-gradient(90deg,var(--blush),var(--lav),var(--blush));background-size:200%;animation:sh 1.4s linear infinite}@keyframes sh{to{background-position:-200%}}
+.pr{max-width:70ch;line-height:1.85}.pr h2{font-size:28px;margin:34px 0 8px}.pr h3{font-size:21px;margin:24px 0 6px}.pr a{color:var(--rose)}.pr img{max-width:100%;border-radius:16px}
+.pr pre{background:#2E2A30;color:#FFFBF5;padding:16px;border-radius:16px;overflow-x:auto;font-size:14px}.pr code{background:var(--lav);border-radius:6px;padding:1px 6px}.pr pre code{background:none;padding:0}
+.pr table{border-collapse:collapse;display:block;overflow-x:auto}.pr td,.pr th{border:1px solid #B76E7733;padding:6px 12px}.pr th{background:var(--blush)}.pr blockquote{border-left:4px solid #B76E7766;margin-left:0;padding-left:16px;font-style:italic}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-bottom:1px solid #B76E7733}.tb button{border:0;background:none;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700;color:var(--ink)}.tb button:hover{background:var(--blush)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:12px}
+.msg{background:var(--blush);border-radius:14px;padding:10px 14px;margin:12px 0;font-size:14px}
+footer{margin-top:80px;background:var(--blush);border-top:1px solid #B76E7733;padding:30px 0 90px}footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+/* chat girl */
+#cb{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#cw{width:min(360px,calc(100vw - 28px));height:min(480px,70vh);display:none;flex-direction:column;overflow:hidden;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}#cw.o{display:flex}@keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}}
+#ch{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--blush);font-weight:700}#ch svg{width:46px;height:46px}
+#ms{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bb{max-width:85%;padding:8px 12px;border-radius:16px;font-size:14px;animation:pi .3s ease both;overflow-wrap:anywhere}.bb.g{background:var(--lav);border-bottom-left-radius:4px}.bb.u{background:var(--rose);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.bb a{color:inherit;font-weight:700}
+#qc{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}#qc button{border:1px solid #B76E7755;background:var(--card);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+#cf{display:flex;gap:6px;padding:10px;border-top:1px solid #B76E7733}
+#gb{width:84px;height:104px;border:0;background:none;cursor:pointer;padding:0;filter:drop-shadow(0 8px 10px #B76E7966);animation:gf 3.5s ease-in-out infinite}@keyframes gf{50%{transform:translateY(-8px)}}
+#gb:hover{transform:scale(1.08)}.eye{transform-origin:center;transform-box:fill-box;animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.arm{transform-origin:78px 66px;animation:wv 1.4s ease-in-out infinite}@keyframes wv{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+.hr{transform-origin:50% 20%;animation:sw 3.5s ease-in-out infinite}@keyframes sw{50%{transform:rotate(2.5deg)}}
+.talk .mo{animation:tk .25s infinite alternate}@keyframes tk{to{transform:scaleY(2.2)}}.mo{transform-box:fill-box;transform-origin:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}#gb{width:66px;height:82px}#cw{height:65vh}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.ln{width:var(--w)}.rv{opacity:1;transform:none}}
+.nw{display:block;padding:20px;text-decoration:none;animation:up .5s both;transition:transform .25s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.nw:hover,.pc:hover{transform:translateY(-6px) rotate(-.4deg)}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:var(--rose);transform-origin:0 0;transform:scaleX(0);z-index:20}
+@media(prefers-reduced-motion:reduce){.nw{animation:none}.nw:hover,.pc:hover{transform:none}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#">🌸 The Byte Diaries</a><nav id="nav"><a href="#" data-r="">Home</a><a href="#blogs" data-r="blogs">Blogs</a><a href="#about" data-r="about">About</a><a href="#news" data-r="news">News</a><a href="#write" data-r="write">Write</a><button id="sb" aria-label="Toggle sound" title="Sound on/off">🔊</button></nav></div></header>
+<main class="w" id="app"><div class="card sk" style="height:200px;margin-top:40px"></div></main>
+<footer><div class="w"><div><b style="font-family:Fraunces,serif;font-size:18px">The Byte Diaries</b><div class="muted">Curiosity, Knowledge &amp; Cybersecurity.</div></div>
+<div><a class="btn" href="https://www.linkedin.com/in/yashusharma12" target="_blank" rel="noopener">LinkedIn</a> <a class="btn" href="https://github.com/yashuman12" target="_blank" rel="noopener">GitHub</a></div></div></footer>
+<div id="cb"><div id="cw" class="card" role="dialog" aria-label="Chat with Aanya"><div id="ch"><svg viewBox="0 0 100 130" id="g2"></svg><span>Aanya <span class="muted">· your guide</span></span><button class="btn" id="cx" style="margin-left:auto;padding:4px 12px" aria-label="Close chat">✕</button></div><div id="ms" aria-live="polite"></div><div id="qc"></div><div id="cf"><input id="ci" placeholder="Ask me something…" aria-label="Message"><button class="btn r" id="cs">Send</button></div></div>
+<button id="gb" aria-label="Chat with Aanya"></button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'post';
+const rt=c=>Math.max(1,Math.round((c||'').trim().split(/\s+/).length/200));
+const fd=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Draft';
+/* safe mini-markdown: escapes everything first, only allows http(s) links/images */
+function md(src){const U=u=>/^(https?:\/\/|data:image\/)/i.test(u)?u:'#';
+ const il=t=>esc(t).replace(/!\[([^\]]*)\]\(\s*([^)\s]+)\s*\)/g,(_,a,u)=>`<img src="${U(u.replace(/&amp;/g,'&'))}" alt="${a}">`).replace(/\[([^\]]+)\]\(\s*([^)\s]+)\s*\)/g,(_,a,u)=>`<a href="${U(u.replace(/&amp;/g,'&'))}" target="_blank" rel="noopener">${a}</a>`).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>');
+ const L=(src||'').replace(/\r/g,'').split('\n');let o='',i=0;
+ while(i<L.length){const l=L[i];
+  if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;o+=`<pre><code>${esc(c.join('\n'))}</code></pre>`;continue}
+  let m;if(m=l.match(/^(#{1,3})\s+(.*)/)){const n=Math.max(2,m[1].length);o+=`<h${n}>${il(m[2])}</h${n}>`;i++;continue}
+  if(/^\s*[-*]\s+/.test(l)){o+='<ul>';while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))o+=`<li>${il(L[i++].replace(/^\s*[-*]\s+/,''))}</li>`;o+='</ul>';continue}
+  if(/^\s*\d+\.\s+/.test(l)){o+='<ol>';while(i<L.length&&/^\s*\d+\.\s+/.test(L[i]))o+=`<li>${il(L[i++].replace(/^\s*\d+\.\s+/,''))}</li>`;o+='</ol>';continue}
+  if(/^>\s?/.test(l)){let q=[];while(i<L.length&&/^>\s?/.test(L[i]))q.push(L[i++].replace(/^>\s?/,''));o+=`<blockquote>${il(q.join(' '))}</blockquote>`;continue}
+  if(/^\|.*\|/.test(l)&&/^\|?[\s:-]+\|/.test(L[i+1]||'')){const r=x=>x.replace(/^\||\|$/g,'').split('|').map(s=>s.trim());o+='<table><tr>'+r(l).map(c=>`<th>${il(c)}</th>`).join('')+'</tr>';i+=2;while(i<L.length&&/^\|.*\|/.test(L[i]))o+='<tr>'+r(L[i++]).map(c=>`<td>${il(c)}</td>`).join('')+'</tr>';o+='</table>';continue}
+  if(!l.trim()){i++;continue}
+  let p=[];while(i<L.length&&L[i].trim()&&!/^(#{1,3}\s|```|\s*[-*]\s|\s*\d+\.\s|>)/.test(L[i]))p.push(L[i++]);if(!p.length){p.push(L[i++])}o+=`<p>${il(p.join(' '))}</p>`}
+ return o}
+/* sound */
+let snd=true,AC;try{snd=localStorage.getItem('yb-snd')!=='0'}catch{}
+function tone(f,d=.12,t='sine',v=.08,at=0){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+at;o.type=t;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*1.5,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}catch{}}
+const pop=()=>tone(520,.1),chime=()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.07,i*.09)),blip=()=>tone(880,.09,'triangle',.06);
+function syncSb(){$('#sb').textContent=snd?'🔊':'🔇'}syncSb();
+$('#sb').onclick=()=>{snd=!snd;try{localStorage.setItem('yb-snd',snd?'1':'0')}catch{}syncSb();pop()};
+document.addEventListener('click',e=>{const b=e.target.closest('.btn,nav a,.tag,button');if(b&&b.id!=='sb'){pop();if(b.classList.contains('btn')){const r=b.getBoundingClientRect(),s=document.createElement('span'),z=Math.max(r.width,r.height);s.className='rp';s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)}}
+ for(let i=0;i<7;i++){const s=document.createElement('span');s.className='sp2';s.textContent=['✨','🌸','💖'][i%3];s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;font-size:14px;--x:${(Math.random()-.5)*90}px;--y:${(Math.random()-.5)*90}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),800)}});
+/* petals */
+for(let i=0;i<10;i++){const p=document.createElement('span');p.className='pt';p.textContent=i%3?'🌸':'✨';p.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*12}px;animation-duration:${12+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;document.body.appendChild(p)}
+/* storage: Supabase */
+const SB_URL='https://wzeodtsrqnnflqftmqqh.supabase.co',SB_KEY='sb_publishable_G2mHoqSkcLdEjGMCB9FfPg_68QhzThA';
+let me=null,sb=null,owner=false,assets=null,pubs=[],err='',cloud=true,tagF='';
+const ok=r=>{if(r.error)throw r.error;return r.data};
+const S={
+ async all(c){return ok(await sb.from('posts').select('*').eq('status',c==='posts'?'published':'draft')).map(r=>({id:r.slug,title:r.title,desc:r.description,content:r.content,cover:r.cover_url,category:r.category,uid:r.author_id,by:r.author,tags:r.tags,date:r.published_at}))},
+ async set(c,id,p){ok(await sb.from('posts').upsert({slug:id,status:c==='posts'?'published':'draft',title:p.title,description:p.desc,content:p.content,cover_url:p.cover,category:p.category,tags:p.tags,published_at:p.date||null},{onConflict:'slug'}))},
+ async del(c,id){ok(await sb.from('posts').delete().eq('slug',id))}};
+const canWrite=()=>!!me;
+async function loadPubs(){if(!sb)return;try{pubs=(await S.all('posts')).sort((a,b)=>(b.date||'')<(a.date||'')?-1:1)}catch(e){err=e.message}}
+async function checkOwner(){owner=false;const{data}=await sb.auth.getSession();me=data.session?.user||null;if(me)owner=ok(await sb.rpc('is_owner'))===true}
+async function init(){
+ try{sb=supabase.createClient(SB_URL,SB_KEY);await checkOwner()}catch(e){err=e.message}
+ assets={async upload(f){const n=me.id+'/'+crypto.randomUUID()+'.'+f.name.split('.').pop();ok(await sb.storage.from('covers').upload(n,f));return{url:sb.storage.from('covers').getPublicUrl(n).data.publicUrl}}};
+ await loadPubs();route()}
+function login(){app.innerHTML=`<div class="card" style="max-width:420px;margin:60px auto;padding:30px"><h1>Sign in to write</h1><p><input id="em" type="email" placeholder="Email" aria-label="Email"></p><p><input id="pw" type="password" placeholder="Password" aria-label="Password"></p><p><button class="btn r" id="in">Sign in</button> <button class="btn" id="up">Create account</button></p><p id="lm" role="status">${sb?'':'Add your Supabase URL and key in index.html first.'}</p></div>`;
+ $('#up').onclick=async()=>{try{const d=ok(await sb.auth.signUp({email:$('#em').value,password:$('#pw').value}));if(!d.session)throw new Error('Check your email to confirm, then sign in.');await checkOwner();admin()}catch(e){$('#lm').textContent=e.message}};
+ $('#in').onclick=async()=>{try{ok(await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value}));await checkOwner();admin()}catch(e){$('#lm').textContent=e.message}}}
+function card(p){return `<a class="card pc rv" href="#post-${esc(p.id)}"><div class="cv" style="${p.cover?`background-image:url('${esc(p.cover)}')`:''}"></div><div class="b"><h3 style="font-size:20px">${esc(p.title)}</h3><p class="muted">${esc(p.category)} · ${esc(p.by)}</p><p class="muted">${esc(p.desc)}</p><p>${(p.tags||[]).slice(0,3).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</p><p class="muted">${fd(p.date)} · ${rt(p.content)} min read</p></div></a>`}
+const empty=t=>`<div class="card" style="padding:36px;text-align:center">${t}</div>`;
+function meta(t,d){document.title=t;const m=document.querySelector('meta[name=description]');m&&m.setAttribute('content',d)}
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
+let tyT;
+function home(){
+ meta('The Byte Diaries | Curiosity, Knowledge & Cybersecurity','Cybersecurity news, threat intelligence and SOC learning notes.');
+ const L=[['70%','#F7DDE2'],['45%','#E6DDF5'],['85%','#EFE4D8'],['55%','#B76E79'],['65%','#E6DDF5']].map(([w,c],i)=>`<div class="ln" style="--w:${w};background:${c};animation-delay:${i*.3}s"></div>`).join('');
+ app.innerHTML=`<section class="hero"><div><p class="muted" style="font-size:15px">Curiosity, Knowledge &amp; Cybersecurity.</p><h1>Welcome to my little corner of the <span id="ty">tech world</span></h1><p style="font-size:18px;opacity:.8;max-width:34em">Exploring cybersecurity, understanding emerging threats, and documenting everything I learn along the way.</p><p style="margin-top:28px"><a class="btn r" href="#blogs">Explore Blogs</a> <a class="btn" href="#write">Write a Blog</a></p><p><a class="btn" href="https://www.linkedin.com/in/yashusharma12" target="_blank" rel="noopener">LinkedIn</a> <a class="btn" href="https://github.com/yashuman12" target="_blank" rel="noopener">GitHub</a></p></div>
+ <div class="lap"><span class="fl" style="top:-26px;left:-14px">🌸</span><span class="fl" style="bottom:-10px;right:-6px;animation-delay:2s">🔐</span><div class="scr"><div class="in"><div class="dots"><i style="background:#B76E79"></i><i style="background:#EFE4D8"></i><i style="background:#E6DDF5"></i></div>${L}</div></div><div class="base"></div></div></section>
+ <h2 class="s rv">Featured articles</h2>${pubs.length?`<div class="grid">${pubs.slice(0,3).map(card).join('')}</div>`:empty('No articles published yet. Head to “Write” to publish your first post.')}
+ ${pubs.length>3?`<h2 class="s rv">Latest published</h2><div class="grid">${pubs.slice(3,9).map(card).join('')}</div>`:''}
+ <div class="card rv" style="padding:30px;margin-top:56px;background:var(--lav)"><h2>About the publication</h2><p>Exploring cybersecurity with an interest in Security Operations, Threat Detection, Incident Response and Threat Intelligence.</p><a class="btn r" href="#about">Read more</a></div>`;
+ const W=['tech world','cyber world','SOC journey','learning diary'];let wi=0,ci=0,del=false;clearTimeout(tyT);
+ (function tick(){const el=$('#ty');if(!el)return;const w=W[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);let d=del?45:90;if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%W.length;d=300}tyT=setTimeout(tick,d)})();
+}
+function blogs(){
+ meta('Blogs | The Byte Diaries','Browse all published articles.');
+ const tags=[...new Set(pubs.flatMap(p=>p.tags||[]))].sort();
+ app.innerHTML=`<h1 style="margin:36px 0 18px;font-size:38px">All blogs</h1><div class="card" style="padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><input id="q" placeholder="Search articles" aria-label="Search"><input id="m" type="month" aria-label="Month"><select id="o" aria-label="Sort"><option value="n">Latest first</option><option value="o">Oldest first</option></select></div>
+ <div id="tg" style="margin:14px 0">${tags.map(t=>`<button class="tag" data-t="${esc(t)}" style="border:1px solid #B76E7755;cursor:pointer;${tagF===t?'background:var(--rose);color:#fff':''}">#${esc(t)}</button>`).join('')}</div><div id="ls" class="grid"></div>`;
+ const go=()=>{const s=$('#q').value.toLowerCase(),m=$('#m').value,o=$('#o').value;
+  let l=pubs.filter(p=>(!tagF||(p.tags||[]).includes(tagF))&&(!m||(p.date||'').startsWith(m))&&(!s||(p.title+p.desc+p.category+p.content+(p.tags||[]).join(' ')).toLowerCase().includes(s)));
+  if(o==='o')l=[...l].reverse();$('#ls').innerHTML=l.length?l.map(card).join(''):`<div style="grid-column:1/-1">${empty('No articles match.')}</div>`;reveal()};
+ ['q','m','o'].forEach(i=>$('#'+i).addEventListener('input',go));
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tagF=tagF===b.dataset.t?'':b.dataset.t;blogs()});go();
+}
+function post(id){
+ const p=pubs.find(x=>x.id===id);if(!p){app.innerHTML=`<div style="text-align:center;padding:80px 0"><h1>Article not found</h1><a class="btn r" href="#blogs">See all blogs</a></div>`;return}
+ meta(p.title+' | The Byte Diaries',p.desc||'');
+ app.innerHTML=`<article style="max-width:820px;margin:36px auto 0"><h1 style="font-size:clamp(28px,5vw,46px)">${esc(p.title)}</h1><p class="muted">${fd(p.date)} · ${rt(p.content)} min read <button class="btn" id="sh" style="padding:5px 14px;margin-left:8px">Share</button> <span id="sm" style="color:var(--rose)"></span></p>
+ ${p.cover?`<img src="${esc(p.cover)}" alt="" style="width:100%;max-height:420px;object-fit:cover;border-radius:24px;margin:20px 0">`:''}<div class="pr">${md(p.content)}</div><p>${(p.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</p></article>`;
+ $('#sh').onclick=async()=>{const u=location.href;try{if(navigator.share)await navigator.share({title:p.title,url:u});else{await navigator.clipboard.writeText(u);$('#sm').textContent='Link copied'}}catch{$('#sm').textContent='Copy the link from the address bar'}};
+}
+function about(){meta('About | The Byte Diaries','About The Byte Diaries.');app.innerHTML=`<div class="card" style="max-width:760px;margin:44px auto;padding:clamp(22px,5vw,44px);background:var(--blush)"><h1>About me</h1><p style="font-size:18px">The Byte Diaries explores cybersecurity, with an interest in Security Operations, Threat Detection, Incident Response and Threat Intelligence.</p><p style="font-size:18px">This website is my personal space to document my research, share technical knowledge, analyse cybersecurity developments and continuously learn about the evolving digital threat landscape.</p><p><a class="btn r" href="https://www.linkedin.com/in/yashusharma12" target="_blank" rel="noopener">LinkedIn</a> <a class="btn r" href="https://github.com/yashuman12" target="_blank" rel="noopener">GitHub</a></p></div>`}
+async function admin(){
+ meta('Write | The Byte Diaries','Writer dashboard');
+ if(!canWrite())return login();
+ let drafts=[];try{drafts=(await S.all('drafts')).map(d=>({...d,_o:'drafts'}))}catch(e){err=e.message}
+ await loadPubs();const all=[...drafts,...pubs.map(p=>({...p,_o:'posts'}))].filter(p=>owner||p.uid===me.id);
+ app.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin:36px 0 20px;flex-wrap:wrap;gap:10px"><h1>Your blogs</h1><button class="btn r" id="nw">+ New blog</button><button class="btn" id="lo">Sign out</button></div>${err?`<div class="msg">${esc(err)}</div>`:''}
+ ${all.length?all.map(p=>`<div class="card row"><div><b style="font-family:Fraunces,serif;font-size:18px">${esc(p.title)}</b><div class="muted"><span class="tag">${p._o==='posts'?'Published':'Draft'}</span></div></div><div>${p._o==='posts'?`<a class="btn" href="#post-${esc(p.id)}">View</a> `:''}${p.uid===me.id?`<button class="btn" data-e="${p._o}:${esc(p.id)}">Edit</button>`:''} <button class="btn" data-d="${p._o}:${esc(p.id)}">Delete</button></div></div>`).join(''):empty('Nothing here yet. Click “New blog” to write your first article.')}
+ ${cloud?'':`<div class="card" style="padding:16px;margin-top:20px"><b>Backup</b><p class="muted">Articles live in this browser. Export a backup now and then.</p><button class="btn" id="ex">Export backup</button> <label class="btn">Import backup<input id="im" type="file" accept=".json" hidden></label></div>`}`;
+ $('#lo').onclick=async()=>{await sb.auth.signOut();owner=false;me=null;login()};
+ $('#nw').onclick=()=>editor(null);
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editor(all.find(p=>p._o+':'+p.id===b.dataset.e)));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{const [o,id]=b.dataset.d.split(':');if(!confirm('Delete this blog permanently?'))return;await S.del(o,id);admin()});
+ if(!cloud){$('#ex').onclick=dl;
+  $('#im').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());LS.put('posts',{...LS.get('posts'),...(j.posts||{})});LS.put('drafts',{...LS.get('drafts'),...(j.drafts||{})});admin()}catch{alert('That file is not a valid backup.')}}}
+}
+function editor(p){
+ const f=p?{...p,tags:(p.tags||[]).join(', ')}:{title:'',desc:'',content:'',tags:'',cover:'',date:new Date().toISOString().slice(0,10)};
+ app.innerHTML=`<div style="max-width:860px;margin:30px auto"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h1>${p?'Edit blog':'New blog'}</h1><button class="btn" id="bk">Back</button></div>
+ <p><input id="t" placeholder="Blog title" style="font:700 22px Fraunces,serif" value="${esc(f.title)}"></p><p><textarea id="d" rows="2" placeholder="Short description">${esc(f.desc)}</textarea></p>
+ <p style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><input id="g" placeholder="Tags, comma separated" value="${esc(f.tags)}"><select id="cat" aria-label="Category">${['Cybersecurity','Security Operations','Threat Detection','Incident Response','Ethical Hacking','Technology','Learning Notes'].map(c=>`<option ${f.category===c?'selected':''}>${c}</option>`).join('')}</select><input id="dt" type="date" value="${esc(f.date)}"></p>
+ <p><label class="btn">Cover image<input id="cf2" type="file" accept="image/*" hidden></label> <input id="cu" placeholder="or paste image URL" value="${esc(f.cover)}" style="width:min(380px,100%)"></p>
+ <div class="card"><div class="tb">${[['H2','\n## ','\n','Heading'],['H3','\n### ','\n','Subheading'],['B','**','**','bold'],['I','*','*','italic'],['• List','\n- ','\n','item'],['1. List','\n1. ','\n','item'],['Link','[','](https://)','link text'],['Image','![',' ](https://)','description'],['Code','\n```bash\n','\n```\n','code here'],['Table','\n| Column A | Column B |\n|---|---|\n| ',' | value |\n','value']].map(([l,a,b,h])=>`<button type="button" data-a="${esc(a)}" data-b="${esc(b)}" data-h="${esc(h)}">${l}</button>`).join('')}<button type="button" id="pv" style="margin-left:auto">Preview</button></div>
+ <textarea id="ct" style="border:0;min-height:420px;font:14px ui-monospace,monospace" placeholder="Write in Markdown…">${esc(f.content)}</textarea><div id="pvx" class="pr" style="display:none;padding:20px;min-height:420px"></div></div>
+ <div id="mg"></div><p><button class="btn" id="sd">Save as Draft</button> <button class="btn r" id="pb">Publish Blog</button></p></div>`;
+ const ct=$('#ct'),say=t=>$('#mg').innerHTML=`<div class="msg" role="status">${esc(t)}</div>`;
+ document.querySelectorAll('.tb [data-a]').forEach(b=>b.onclick=()=>{const s=ct.selectionStart,e=ct.selectionEnd,sel=ct.value.slice(s,e)||b.dataset.h;ct.value=ct.value.slice(0,s)+b.dataset.a+sel+b.dataset.b+ct.value.slice(e);ct.focus()});
+ $('#cf2').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(assets){say('Uploading…');$('#cu').value=(await assets.upload(file)).url;say('Uploaded')}else{if(file.size>700000)return say('Image too big for local storage (max ~700KB). Paste an image URL instead.');$('#cu').value=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(file)})}}catch(x){say(x.message)}};
+ $('#pv').onclick=()=>{const v=$('#pvx').style.display==='none';$('#pvx').style.display=v?'block':'none';ct.style.display=v?'none':'block';$('#pvx').innerHTML=`<h1>${esc($('#t').value)}</h1>`+md(ct.value);$('#pv').textContent=v?'Edit':'Preview'};
+ $('#bk').onclick=admin;
+ const save=async pub=>{const title=$('#t').value.trim();if(!title)return say('Add a title first.');
+  const row={title,desc:$('#d').value,content:ct.value,tags:$('#g').value.split(',').map(x=>x.trim()).filter(Boolean),cover:$('#cu').value.trim(),category:$('#cat').value,date:$('#dt').value};
+  try{
+   if(pub){let id=p?._o==='posts'?p.id:slug(title);if(!p||p._o==='drafts'){id+='-'+Math.random().toString(36).slice(2,6)}
+    await S.set('posts',id,row);if(p&&p._o==='drafts')await S.del('drafts',p.id);chime();if(!cloud)dl()}
+   else{const id=p?._o==='drafts'?p.id:'d'+Date.now();await S.set('drafts',id,row);if(p&&p._o==='posts')await S.del('posts',p.id)}
+   admin();
+  }catch(x){say('Not saved: '+x.message)}};
+ $('#sd').onclick=()=>save(false);$('#pb').onclick=()=>save(true);
+}
+/* live news: Hacker News public search API */
+async function news(){
+ meta('Tech & Cyber News | The Byte Diaries','Trending security and technology stories.');
+ app.innerHTML=`<h1 style="margin:36px 0 6px">Trending tech &amp; cyber news</h1><p class="muted">Stories from Hacker News, past 7 days. Times in IST.</p><p><button class="btn r" id="more">Show different stories</button></p><div id="nl" class="grid" aria-live="polite">Loading…</div>`;
+ $('#more').onclick=news;const box=$('#nl');
+ try{const since=Math.floor(Date.now()/1000)-604800;
+  const all=(await Promise.all(['security','vulnerability','breach','malware','AI'].map(async q=>{const r=await fetch(`https://hn.algolia.com/api/v1/search?tags=story&query=${q}&numericFilters=created_at_i>${since},points>20&hitsPerPage=30`);if(!r.ok)throw 0;return(await r.json()).hits}))).flat();
+  const l=[...new Map(all.filter(h=>/^https?:/.test(h.url)).map(h=>[h.objectID,h])).values()].sort(()=>Math.random()-.5).slice(0,9);
+  box.innerHTML=l.map((h,i)=>`<a class="card nw" style="animation-delay:${i*.07}s" href="${esc(h.url)}" target="_blank" rel="noopener"><h3 style="font-size:18px">${esc(h.title)}</h3><p class="muted">${esc(new URL(h.url).hostname)}</p><p class="muted">${new Date(h.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})}</p></a>`).join('')||'No stories right now.';
+ }catch{box.textContent='News could not load. Check your connection and try again.'}}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.r===(h.startsWith('post-')?'blogs':h)));
+ app.className='w pg';app.style.animation='none';void app.offsetWidth;app.style.animation='';window.scrollTo(0,0);
+ if(h==='news')news();else if(h==='blogs')blogs();else if(h.startsWith('post-'))post(h.slice(5));else if(h==='about')about();else if(h==='write')admin();else home();
+ reveal()}
+addEventListener('hashchange',route);
+/* Aanya, the chat girl */
+const girl=(m)=>`<g class="hr"><path d="M18 52C14 18 34 6 50 6s36 12 32 46c0 20 8 34 2 46-8-6-12-18-12-36H28c0 18-4 30-12 36-6-12 2-26 2-46z" fill="#5a2d3c"/></g><rect x="40" y="58" width="20" height="14" fill="#f6cdb0"/><path d="M26 130c0-34 10-56 24-56s24 22 24 56z" fill="#e58aa0"/><path d="M50 74l-7 10h14z" fill="#fff"/><circle cx="50" cy="42" r="24" fill="#fbd9bf"/><path d="M26 40c4-22 16-26 24-26s20 4 24 26c-8-10-14-14-24-14S34 30 26 40z" fill="#5a2d3c"/><g class="eye"><ellipse cx="41" cy="44" rx="3.2" ry="4.4" fill="#2E2A30"/><ellipse cx="59" cy="44" rx="3.2" ry="4.4" fill="#2E2A30"/></g><circle cx="33" cy="52" r="4" fill="#f5a3b3" opacity=".7"/><circle cx="67" cy="52" r="4" fill="#f5a3b3" opacity=".7"/><ellipse class="mo" cx="50" cy="55" rx="4" ry="${m?2:1.4}" fill="#b24560"/><g class="arm"><path d="M72 80c10 4 14-6 14-18" stroke="#fbd9bf" stroke-width="8" fill="none" stroke-linecap="round"/></g><path d="M26 22l6-8 4 8z" fill="#f7a8ba"/>`;
+$('#gb').innerHTML=`<svg viewBox="0 0 100 130" width="100%" height="100%">${girl(0)}</svg>`;$('#g2').innerHTML=girl(1);
+const ms=$('#ms');let greeted=false;
+const say=(t,u)=>{const d=document.createElement('div');d.className='bb '+(u?'u':'g');d.innerHTML=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;if(!u){$('#cw').classList.add('talk');blip();setTimeout(()=>$('#cw').classList.remove('talk'),900)}};
+const chips=()=>{$('#qc').innerHTML=['Latest article','LinkedIn','GitHub','How do I write?','Tell me a joke'].map(c=>`<button>${c}</button>`).join('');document.querySelectorAll('#qc button').forEach(b=>b.onclick=()=>ask(b.textContent))};
+function reply(q){const s=q.toLowerCase();
+ if(/^(hi|hello|hey|namaste)/.test(s))return'Hi! I’m Aanya 🌸 Ask me about the articles, profiles, or how to write a post.';
+ if(/linkedin/.test(s))return'Connect on <a href="https://www.linkedin.com/in/yashusharma12" target="_blank" rel="noopener">LinkedIn</a> 💼';
+ if(/github/.test(s))return'Code lives on <a href="https://github.com/yashuman12" target="_blank" rel="noopener">GitHub</a> 💻';
+ if(/latest|new|recent/.test(s))return pubs[0]?`Newest: <a href="#post-${esc(pubs[0].id)}">${esc(pubs[0].title)}</a> ✨`:'No articles yet — publish one from the Write page!';
+ if(/write|add|publish|post|create/.test(s))return'Open <a href="#write">Write</a>, click “New blog”, use the toolbar, then Publish. Sign in on the Write page to publish 💖';
+ if(/about|who|yashu/.test(s))return'The Byte Diaries covers cybersecurity: SOC, threat detection, incident response and threat intelligence. See <a href="#about">About</a>.';
+ if(/joke/.test(s))return'Why did the hacker leave the party? Too many unsecured connections 😄';
+ if(/thank/.test(s))return'Anytime! 🌷';
+ const f=pubs.filter(p=>(p.title+p.desc+(p.tags||[]).join(' ')).toLowerCase().includes(s.replace(/[?.!]/g,'').trim()));
+ if(f.length&&s.length>2)return'I found: '+f.slice(0,3).map(p=>`<a href="#post-${esc(p.id)}">${esc(p.title)}</a>`).join(', ');
+ return'Hmm, I’m a simple guide. Try “latest article”, “LinkedIn”, or a topic to search the blogs 🔍'}
+function ask(t){t=t.trim();if(!t)return;say(esc(t),1);setTimeout(()=>say(reply(t)),450)}
+function openChat(o){$('#cw').classList.toggle('o',o);if(o&&!greeted){greeted=true;setTimeout(()=>say('Hi, I’m Aanya! 🌸 How can I help you today?'),300);chips()}if(o)$('#ci').focus()}
+$('#gb').onclick=()=>openChat(!$('#cw').classList.contains('o'));$('#cx').onclick=()=>openChat(false);
+$('#cs').onclick=()=>{ask($('#ci').value);$('#ci').value=''};$('#ci').onkeydown=e=>{if(e.key==='Enter')$('#cs').click()};
+const bar=document.body.appendChild(Object.assign(document.createElement('div'),{id:'bar'}));
+addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
+init();
+</script></body></html>
